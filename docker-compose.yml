@@ -1,0 +1,51 @@
+services:
+  mongodb: 
+    image:  mongo:6
+    container_name: mongodb
+    restart: always
+    env_file:
+      - .env
+    volumes:
+      - mongo_data:/data/db
+    ports:
+      - "27017:27017"
+    networks:
+      - appnet
+
+
+  backend:
+    build: ./backend
+    container_name: login-backend
+    restart: always
+    depends_on: 
+      - mongodb
+    env_file:
+      - .env
+    volumes:
+      - ./backend:/usr/src/app
+      - /usr/src/app/node_modules
+    ports:
+      - "6375:6375"
+    command: ["npm", "start"]
+    networks:
+      - appnet
+
+  frontend:
+    build: ./frontend
+    container_name: login-frontend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/usr/src/app
+    depends_on:
+      - backend
+    environment:
+      - CHOKIDAR=USEPOLLING
+    networks:
+      - appnet
+    
+volumes:
+  mongo_data:
+
+networks:
+  appnet:
