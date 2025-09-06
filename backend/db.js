@@ -1,9 +1,16 @@
-const mongoose = require('mongoose')
-const dotenv = require("dotenv")
-dotenv.config()
-const connectDB = async()=>{
-    await mongoose.connect(process.env.MONGO_URI)
-        .then(()=>{console.log("connected to the database")})
-        .catch((error)=>console.log(error))
-}
-module.exports = connectDB
+const mongoose = require('mongoose');
+
+const connectDB = async () => {
+  const uri = process.env.MONGO_URI || 'mongodb://localhost:27017/test-db';
+  try {
+    await mongoose.connect(uri, {
+      useNewUrlParser: true,
+      useUnifiedTopology: true,
+    });
+    console.log('✅ Connected to MongoDB');
+  } catch (error) {
+    console.error('❌ MongoDB connection error:', error.message);
+  }
+};
+
+module.exports = connectDB;
