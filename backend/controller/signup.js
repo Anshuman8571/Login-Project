@@ -1,8 +1,6 @@
 const express = require('express')
 const userModel = require('../models/users.models')
 
-
-
 exports.signup = async function(req,res){ //Signup of user
     if(!req.body){
         return res.json({error:"User email already exists"})
